@@ -15,6 +15,10 @@ public class Raycast : MonoBehaviour
     [SerializeField] LayerMask TestLayermask;
     public GameObject InteractText;
 
+    public GetPistolFromGround GPFG;
+
+    public bool isPistolInInventory = false;
+
     void Update()
     {
 
@@ -37,6 +41,17 @@ public class Raycast : MonoBehaviour
 
                     Destroy(hitInfo.collider.gameObject);
                     lookingAtCube = false;
+
+                }
+
+            }
+
+            if (Keyboard.current.eKey.wasReleasedThisFrame)
+            {
+
+                if (hitInfo.collider.CompareTag("GroundPistol"))
+                {
+                    GPFG.GetPistol();
 
                 }
 

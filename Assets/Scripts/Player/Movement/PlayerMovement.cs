@@ -10,7 +10,7 @@ public class PlayerMovement : MonoBehaviour
     public float jumpPower = 7f;
     public float gravity = 10f;
     public float lookSpeed = 0.1f; 
-    public float lookXLimit = 45f;
+    public float lookXLimit = 70f;
     public float defaultHeight = 2f;
     public float crouchHeight = 1f;
     public float crouchSpeed = 3f;
