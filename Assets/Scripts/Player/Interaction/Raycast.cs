@@ -1,0 +1,58 @@
+using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using System;
+using UnityEngine.InputSystem;
+
+public class Raycast : MonoBehaviour
+{
+   
+    void Start()
+    {
+        
+    }
+
+    [SerializeField] LayerMask TestLayermask;
+    public GameObject InteractText;
+
+    void Update()
+    {
+
+        bool lookingAtCube = false;
+
+        if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hitInfo, 20f))
+        {
+
+            if (hitInfo.collider.CompareTag("Cube"))
+            {
+
+                InteractText.SetActive(true);
+
+                lookingAtCube = true;
+
+                //Debug.Log("Tag check working");
+
+                if (Keyboard.current.eKey.wasPressedThisFrame)
+                {
+
+                    Destroy(hitInfo.collider.gameObject);
+                    lookingAtCube = false;
+
+                }
+
+            }
+
+            
+            //Debug.Log("Hit Somehting");
+            //Debug.DrawRay(transform.position, transform.forward * hitInfo.distance, Color.red);
+
+        }
+        else
+        {
+            //Debug.Log("Hit Nothing");
+            //Debug.DrawRay(transform.position, transform.forward * 20, Color.green);
+        }
+        InteractText.SetActive(lookingAtCube);
+        
+    }
+}
