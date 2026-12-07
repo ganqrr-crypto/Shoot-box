@@ -1633,13 +1633,25 @@ MonoBehaviour:
   playerCamera: {fileID: 641465421}
   walkSpeed: 4
   runSpeed: 8
-  jumpPower: 4
+  jumpPower: 5
   gravity: 12
   lookSpeed: 0.1
   lookXLimit: 80
   defaultHeight: 2
   crouchHeight: 1
   crouchSpeed: 3
+  dashspeed: 25
+  dashDuration: 0.15
+  dashCooldwon: 0.5
+  isDashUnlocked: 1
+  maxStamina: 100
+  stamina: 100
+  dashstaminaCost: 25
+  doublejumpStaminaCost: 10
+  StaminaRegenrate: 15
+  staminaRegenDelay: 0.5
+  maxJumps: 2
+  isDoubleJumpUnlocked: 1
 --- !u!143 &1522137876
 CharacterController:
   m_ObjectHideFlags: 0

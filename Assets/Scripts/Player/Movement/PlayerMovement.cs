@@ -15,6 +15,33 @@ public class PlayerMovement : MonoBehaviour
     public float crouchHeight = 1f;
     public float crouchSpeed = 3f;
 
+    public float dashspeed = 25f;
+    public float dashDuration = 0.15f;
+    public float dashCooldwon = 1f;
+
+    public bool isDashUnlocked = true;
+
+
+
+    public float maxStamina = 100.0f;
+    public float stamina = 100.0f;
+    public float dashstaminaCost = 25f;
+    public float doublejumpStaminaCost = 10f;
+    public float StaminaRegenrate = 15f;
+    public float staminaRegenDelay = 1f;
+    private float regendelayleft = 0f;
+   
+    float dashtimeleft = 0f;
+    float dashcooldownleft = 0f;
+    private Vector3 dashDirection;
+
+
+
+
+    public int maxJumps = 2;
+    public bool isDoubleJumpUnlocked = true;
+    private int jumpsLeft;
+
     private Vector3 moveDirection = Vector3.zero;
     private float rotationX = 0;
     private CharacterController characterController;
@@ -43,7 +70,7 @@ public class PlayerMovement : MonoBehaviour
         float h = (keyboard.dKey.isPressed ? 1 : 0) - (keyboard.aKey.isPressed ? 1 : 0);
 
         bool isrunning = keyboard.leftShiftKey.isPressed;
-        bool iscrouching = keyboard.leftCtrlKey.isPressed && canMove;
+        bool iscrouching = keyboard.cKey.isPressed && canMove;
 
 
         float speed = iscrouching ? crouchSpeed : (isrunning ? runSpeed : walkSpeed);
@@ -54,13 +81,71 @@ public class PlayerMovement : MonoBehaviour
         float movementDirectionY = moveDirection.y;
         moveDirection = (forward * curSpeedX) + (right * curSpeedY);
 
-        if (keyboard.spaceKey.isPressed && canMove && characterController.isGrounded)
+        dashcooldownleft -= Time.deltaTime;
+        dashtimeleft -= Time.deltaTime;
+        
+        regendelayleft -= Time.deltaTime;
 
-            moveDirection.y = jumpPower;
+        if(regendelayleft <= 0f)
+        {
 
-        else
+            stamina = Mathf.Min(stamina + StaminaRegenrate * Time.deltaTime, maxStamina);
 
-            moveDirection.y = movementDirectionY;
+        }
+
+        if (isDashUnlocked) {
+
+            if (keyboard.leftAltKey.wasPressedThisFrame && canMove && dashcooldownleft <= 0f && stamina >= dashstaminaCost)
+            {
+
+                Vector3 inputDir = (forward * v + right * h);
+
+                dashDirection = inputDir.sqrMagnitude > 0.01f ? inputDir.normalized : forward;
+                dashtimeleft = dashDuration;
+                dashcooldownleft = dashCooldwon;
+                stamina -= dashstaminaCost;
+                regendelayleft = staminaRegenDelay;
+                Debug.Log(stamina);
+
+            }
+            if (dashtimeleft > 0f)
+            {
+
+                moveDirection.x = dashDirection.x * dashspeed;
+                moveDirection.z = dashDirection.z * dashspeed;
+
+            }
+
+        }
+
+
+
+
+        if (characterController.isGrounded)
+        {
+            jumpsLeft = maxJumps;
+        }
+
+        moveDirection.y = movementDirectionY;
+
+        if (keyboard.spaceKey.wasPressedThisFrame && canMove && jumpsLeft > 0)
+        {
+            if (characterController.isGrounded)
+            {
+                moveDirection.y = jumpPower;
+                jumpsLeft -= 1;
+
+            }
+            else if (stamina >= doublejumpStaminaCost)
+            {
+
+                moveDirection.y = jumpPower;
+                jumpsLeft -= 1;
+                stamina -= doublejumpStaminaCost;
+
+            }
+
+        }
 
         if (!characterController.isGrounded)
             moveDirection.y -= gravity * Time.deltaTime;
@@ -79,5 +164,9 @@ public class PlayerMovement : MonoBehaviour
             playerCamera.transform.localRotation = Quaternion.Euler(rotationX, 0, 0);
             transform.rotation *= Quaternion.Euler(0, look.x * lookSpeed, 0);
         }
+
+
+
+
     }
 }
