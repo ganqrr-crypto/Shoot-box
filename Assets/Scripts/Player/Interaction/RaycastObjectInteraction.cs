@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class Raycast : MonoBehaviour
 {
@@ -19,10 +20,23 @@ public class Raycast : MonoBehaviour
 
     public bool isPistolInInventory = false;
 
+    public Camera playerCamera;
+
     void Update()
     {
 
         bool lookingAtCube = false;
+
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+            if (Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward, out RaycastHit hit, 5f))
+            {
+                Button button = hit.collider.GetComponent<Button>();
+                if (button != null)
+                {
+                    button.onClick.Invoke();
+                }
+            }
+    
 
         if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hitInfo, 20f))
         {
