@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 70825a4374687cf4ea58ffd94b058bc5
+guid: 52bf1eff03a81a043b6977dbac572335
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2206512810261069090
-    second: interior helth bar(1)_0
+      213: -4764148791831280377
+    second: hearth_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: interior helth bar(1)_0
+      name: hearth_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 771
-        height: 179
+        width: 1000
+        height: 1000
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ed24a082a44e061e0800000000000000
-      internalID: -2206512810261069090
+      spriteID: 7054ac55ae752edb0800000000000000
+      internalID: -4764148791831280377
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      interior helth bar(1)_0: -2206512810261069090
+      hearth_0: -4764148791831280377
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
