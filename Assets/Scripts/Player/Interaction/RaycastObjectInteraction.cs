@@ -29,9 +29,10 @@ public class Raycast : MonoBehaviour
 
             if (hitInfo.collider.CompareTag("Cube"))
             {
-
-                InteractText.SetActive(true);
-
+                if (InteractText != null)
+                {
+                    InteractText.SetActive(true);
+                }
                 lookingAtCube = true;
 
                 //Debug.Log("Tag check working");
@@ -51,7 +52,13 @@ public class Raycast : MonoBehaviour
 
                 if (hitInfo.collider.CompareTag("GroundPistol"))
                 {
-                    GPFG.GetPistol();
+                    if(GPFG != null)
+                    {
+
+                        GPFG.GetPistol();
+
+                    }
+                  
 
                 }
 
@@ -67,7 +74,9 @@ public class Raycast : MonoBehaviour
             //Debug.Log("Hit Nothing");
             //Debug.DrawRay(transform.position, transform.forward * 20, Color.green);
         }
-        InteractText.SetActive(lookingAtCube);
-        
+        if (InteractText != null)
+        {
+            InteractText.SetActive(lookingAtCube);
+        }
     }
 }

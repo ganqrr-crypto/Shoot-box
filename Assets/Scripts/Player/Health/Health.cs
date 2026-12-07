@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
@@ -16,7 +17,7 @@ public class Player : MonoBehaviour
     }
     void Update()
     {
-		if (Input.GetKeyDown(KeyCode.Space))
+		if (Keyboard.current.spaceKey.wasPressedThisFrame)
 		{
 			TakeDamage(20);
 		}
