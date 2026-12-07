@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class GetPistolFromGround : MonoBehaviour
 {
 
-    [SerializeField] bool isPistolEquipped;
+    [SerializeField] public bool isPistolEquipped;
     public GameObject GroundPistol;
     public GameObject PlayerPistol;
 

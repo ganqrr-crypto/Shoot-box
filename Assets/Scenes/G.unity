@@ -136,7 +136,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &153315550
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -621,6 +621,7 @@ GameObject:
   - component: {fileID: 641465420}
   - component: {fileID: 641465419}
   - component: {fileID: 641465418}
+  - component: {fileID: 641465422}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -660,7 +661,7 @@ MonoBehaviour:
   TestLayermask:
     serializedVersion: 2
     m_Bits: 0
-  InteractText: {fileID: 2140162070}
+  InteractText: {fileID: 153315549}
   GPFG: {fileID: 916419205}
   isPistolInInventory: 0
 --- !u!114 &641465419
@@ -766,6 +767,19 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &641465422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 641465416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3003e04c54f08d54db23001d0f69ac13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PistolFireMechanicScript
+  GPFG: {fileID: 916419205}
 --- !u!1 &730316778
 GameObject:
   m_ObjectHideFlags: 0
@@ -1412,7 +1426,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 0
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 641465421}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -1424,7 +1438,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!1 &1475419673
 GameObject:
@@ -2281,7 +2295,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2044207697}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &2044207700
 Camera:
   m_ObjectHideFlags: 0
