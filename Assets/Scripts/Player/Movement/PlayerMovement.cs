@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
 {
+
+    //general walk and jump values
     public Camera playerCamera;
     public float walkSpeed = 6f;
     public float runSpeed = 12f;
@@ -15,33 +17,37 @@ public class PlayerMovement : MonoBehaviour
     public float crouchHeight = 1f;
     public float crouchSpeed = 3f;
 
+
+    //dash values
     public float dashspeed = 25f;
     public float dashDuration = 0.15f;
     public float dashCooldwon = 1f;
 
     public bool isDashUnlocked = true;
+    
 
-
-
+    //Stamina values
     public float maxStamina = 100.0f;
     public float stamina = 100.0f;
     public float dashstaminaCost = 25f;
     public float doublejumpStaminaCost = 10f;
-    public float StaminaRegenrate = 15f;
+    public float StaminaRegenerate = 15f;
     public float staminaRegenDelay = 1f;
     private float regendelayleft = 0f;
    
+    //Dash cooldown
     float dashtimeleft = 0f;
     float dashcooldownleft = 0f;
     private Vector3 dashDirection;
 
 
-
+    //double jump
 
     public int maxJumps = 2;
     public bool isDoubleJumpUnlocked = true;
     private int jumpsLeft;
 
+    //movement
     private Vector3 moveDirection = Vector3.zero;
     private float rotationX = 0;
     private CharacterController characterController;
@@ -57,39 +63,85 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+
+        //shortcut for input system here for mouse and keyboard also some null checks
         Keyboard keyboard = Keyboard.current;
 
         Mouse mouse = Mouse.current;
         if (keyboard == null || mouse == null) return;
 
+        //declaration of forward and right
         Vector3 forward = transform.TransformDirection(Vector3.forward);
         Vector3 right = transform.TransformDirection(Vector3.right);
 
 
-        float v = (keyboard.wKey.isPressed ? 1 : 0) - (keyboard.sKey.isPressed ? 1 : 0);
-        float h = (keyboard.dKey.isPressed ? 1 : 0) - (keyboard.aKey.isPressed ? 1 : 0);
+        float v = 0f;
+        if (keyboard.wKey.isPressed)
+        {
+
+            v += 1f;
+
+        }
+        if(keyboard.sKey.isPressed)
+        {
+
+            v -= 1f;
+
+        }
+
+        float h = 0f;
+        if(keyboard.dKey.isPressed)
+        {
+
+            h+= 1f;
+
+        }
+        if (keyboard.aKey.isPressed)
+        {
+            h -= 1f;
+        }
+
 
         bool isrunning = keyboard.leftShiftKey.isPressed;
         bool iscrouching = keyboard.cKey.isPressed && canMove;
 
+        float speed = walkSpeed;
+        if (isrunning)
+        {
+            speed = runSpeed;
+        }
 
-        float speed = iscrouching ? crouchSpeed : (isrunning ? runSpeed : walkSpeed);
+        if (iscrouching)
+        {
 
-        float curSpeedX = canMove ? speed * v : 0;
-        float curSpeedY = canMove ? speed * h : 0;
+            speed = crouchSpeed;
+
+        }
+        float curSpeedX = 0f;
+        float curSpeedY = 0f;
+        if (canMove)
+        {
+
+            curSpeedX = speed * v;
+            curSpeedY = speed * h;
+
+        }
 
         float movementDirectionY = moveDirection.y;
         moveDirection = (forward * curSpeedX) + (right * curSpeedY);
 
+        //stamina and dash
         dashcooldownleft -= Time.deltaTime;
         dashtimeleft -= Time.deltaTime;
         
         regendelayleft -= Time.deltaTime;
 
+
+
         if(regendelayleft <= 0f)
         {
 
-            stamina = Mathf.Min(stamina + StaminaRegenrate * Time.deltaTime, maxStamina);
+            stamina = Mathf.Min(stamina + StaminaRegenerate * Time.deltaTime, maxStamina);
 
         }
 
@@ -105,7 +157,7 @@ public class PlayerMovement : MonoBehaviour
                 dashcooldownleft = dashCooldwon;
                 stamina -= dashstaminaCost;
                 regendelayleft = staminaRegenDelay;
-                Debug.Log(stamina);
+               // Debug.Log(stamina);
 
             }
             if (dashtimeleft > 0f)
@@ -120,6 +172,7 @@ public class PlayerMovement : MonoBehaviour
 
 
 
+        //double jump.. checks if is grounded so takes the stamina just from the double and not the first jump
 
         if (characterController.isGrounded)
         {
@@ -147,10 +200,24 @@ public class PlayerMovement : MonoBehaviour
 
         }
 
-        if (!characterController.isGrounded)
-            moveDirection.y -= gravity * Time.deltaTime;
+        //gravity and canmove checks here
 
-        characterController.height = iscrouching ? crouchHeight : defaultHeight;
+        if (!characterController.isGrounded) {
+
+            moveDirection.y -= gravity * Time.deltaTime;
+        }
+        if (iscrouching)
+        {
+
+            characterController.height = crouchHeight;
+
+        }
+        else
+        {
+
+            characterController.height = defaultHeight;
+
+        }
 
 
         characterController.Move(moveDirection * Time.deltaTime);

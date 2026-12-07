@@ -6,12 +6,25 @@ public class PistolFire : MonoBehaviour
 
     [SerializeField] private Animator animator;
 
-    void Update()
-    {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
-        {
+    public AudioSource audioSource;
+    public AudioClip shootSound;
 
+
+    public void PistolFireAnimation()
+    {
+        if (animator != null) {
+
+            animator.ResetTrigger("Fire");
             animator.SetTrigger("Fire");
+
+        } 
+    }
+
+    public void PistolSound()
+    {
+        if (audioSource != null && shootSound != null)
+        {
+            audioSource.PlayOneShot(shootSound);
 
         }
     }

@@ -30,7 +30,7 @@ public class GetPistolFromGround : MonoBehaviour
 
     public void GetPistol()
     {
-
+        isPistolEquipped= true;
         RaycastScript.isPistolInInventory = true;
         GroundPistol.SetActive(false);
         PlayerPistol.SetActive(true);
