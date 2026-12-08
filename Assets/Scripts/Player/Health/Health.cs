@@ -10,6 +10,8 @@ public class Player : MonoBehaviour
 	public int currentHealth;
 
 	public HealthBar healthBar;
+    internal static object instance;
+
     void Start()
     {
 		currentHealth = maxHealth;
