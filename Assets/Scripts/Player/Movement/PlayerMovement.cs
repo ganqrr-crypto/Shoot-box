@@ -43,7 +43,7 @@ public class PlayerMovement : MonoBehaviour
 
     //double jump
 
-    public int maxJumps = 2;
+    public int maxJumps = 1;
     public bool isDoubleJumpUnlocked = true;
     private int jumpsLeft;
 
@@ -51,7 +51,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 moveDirection = Vector3.zero;
     private float rotationX = 0;
     private CharacterController characterController;
-    private bool canMove = true;
+    public bool canMove = true;
 
     void Start()
     {
@@ -74,6 +74,8 @@ public class PlayerMovement : MonoBehaviour
         Vector3 forward = transform.TransformDirection(Vector3.forward);
         Vector3 right = transform.TransformDirection(Vector3.right);
 
+
+  
 
         float v = 0f;
         if (keyboard.wKey.isPressed)
@@ -238,4 +240,22 @@ public class PlayerMovement : MonoBehaviour
         
 
     }
+
+
+    public void DisableDoubleJump()
+    {
+
+        maxJumps = 1;
+
+
+    }
+
+    public void EnableDoubleJump()
+    {
+
+        maxJumps = 2;
+
+    }
+
 }
+
