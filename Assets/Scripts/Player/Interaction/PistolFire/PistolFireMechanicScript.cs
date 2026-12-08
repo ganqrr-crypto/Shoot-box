@@ -8,8 +8,13 @@ public class PistolFireMechanicScript : MonoBehaviour
     public PistolFire PistolFireAnimationScript;
     public TextMeshProUGUI bulletsText;
 
+
+    public ScreenShakeScript screenShake;
+
     void Start()
     {
+
+
 
     }
     public float fireDelay = 0.4f;
@@ -17,7 +22,6 @@ public class PistolFireMechanicScript : MonoBehaviour
 
     public GameObject bulletholePrefab;
     public int bullets = 8;
-    bool isReloading = false;
     float bulletRegenTime = 2f;
     float BulletsRegenleft = 0f;
 
@@ -59,6 +63,7 @@ public class PistolFireMechanicScript : MonoBehaviour
 
                         PistolFireAnimationScript.PistolFireAnimation();
                         PistolFireAnimationScript.PistolSound();
+                        screenShake.Shake(0.05f, 0.1f);
 
                         bullets--;
 
