@@ -25,6 +25,15 @@ public class PlayerMovement : MonoBehaviour
 
     public bool isDashUnlocked = true;
     
+    //Health
+
+    public float maxHealth = 100f;
+    public float health = 100f;
+
+    float nextDamageTime = 0f;
+    public float damageCooldown = 0.2f;
+    
+
 
     //Stamina values
     public float maxStamina = 100.0f;
@@ -62,14 +71,17 @@ public class PlayerMovement : MonoBehaviour
     float nextusetimeTimeslow = 0f;
     float defaultFixDeltaTimeslow;
 
-
+    private DieScript DS;
 
     void Start()
     {
         characterController = GetComponent<CharacterController>();
+       
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        DS = FindAnyObjectByType<DieScript>();
 
         defaultFixDeltaTimeslow = Time.fixedDeltaTime;
     }
@@ -299,6 +311,29 @@ public class PlayerMovement : MonoBehaviour
     {
 
         maxJumps = 2;
+
+    }
+
+    public void takeDamage(float amountOfDmg) {
+
+        if(Time.time < nextDamageTime)
+        {
+
+            return;
+
+        }
+
+        nextDamageTime = Time.time + damageCooldown;
+        health -= amountOfDmg;
+        
+        if(health <= 0f)
+        {
+
+            health = 0f;
+            Debug.Log("Player Died");
+            DS.hasPlayerDied = true;
+
+        }
 
     }
 
