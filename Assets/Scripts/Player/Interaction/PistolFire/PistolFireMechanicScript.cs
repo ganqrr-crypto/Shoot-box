@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
+using System;
 public class PistolFireMechanicScript : MonoBehaviour
 {
 
@@ -11,12 +12,7 @@ public class PistolFireMechanicScript : MonoBehaviour
 
     public ScreenShakeScript screenShake;
 
-    void Start()
-    {
 
-
-
-    }
     public float fireDelay = 0.4f;
     float nextFireTime = 0f;
 
@@ -24,6 +20,27 @@ public class PistolFireMechanicScript : MonoBehaviour
     public int bullets = 8;
     float bulletRegenTime = 2f;
     float BulletsRegenleft = 0f;
+
+    public bool hasSuperRechargeUnlocked = false;
+    [SerializeField] private bool isSuperChargeOnCooldown = false;
+    private float nextSuperchargeTime = 0f;
+    private float superChargeCooldown = 30f;
+
+    public int PerkPoints = 0;
+    private int kills;
+
+    TextMeshProUGUI PerkText;
+
+
+    void Start()
+    {
+
+
+        PerkText = GameObject.Find("PerkNumber").GetComponent<TextMeshProUGUI>();
+        PerkText.text = PerkPoints.ToString();
+
+
+    }
 
 
     void Update()
@@ -40,6 +57,27 @@ public class PistolFireMechanicScript : MonoBehaviour
                 BulletsRegenleft = bulletRegenTime;
             }
 
+        }
+
+        if (Keyboard.current.tKey.wasPressedThisFrame)
+        {
+            if (hasSuperRechargeUnlocked)
+            {
+                if (!isSuperChargeOnCooldown)
+                {
+                    bullets = 8;
+                    nextSuperchargeTime = Time.time + superChargeCooldown;
+                    isSuperChargeOnCooldown = true;
+                }
+
+            }
+
+
+        }
+
+        if(isSuperChargeOnCooldown && Time.time >= nextSuperchargeTime)
+        {
+            isSuperChargeOnCooldown = false;
         }
 
 
@@ -74,11 +112,29 @@ public class PistolFireMechanicScript : MonoBehaviour
 
                             Quaternion rotation = Quaternion.LookRotation(-hitInfo.normal);
 
-                            rotation = rotation * Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
+                            rotation = rotation * Quaternion.Euler(0f, 0f, UnityEngine.Random.Range(0f, 360f));
 
                             GameObject hole = Instantiate(bulletholePrefab, position, rotation);
 
                             Destroy(hole, 10f);
+
+
+                            if (hitInfo.collider.CompareTag("Enemy"))
+                            {
+
+                                Destroy(hitInfo.collider.gameObject);
+                                kills++;
+
+                                if(kills % 5 == 0)
+                                {
+
+                                    PerkPoints++;
+                                    PerkText.text = PerkPoints.ToString();
+
+                                }
+
+
+                            }
 
 
                             if (hitInfo.collider.CompareTag("Cube"))

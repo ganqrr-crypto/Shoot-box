@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using TMPro;
 
 
 public class SkillTreeManager : MonoBehaviour, IPointerClickHandler
@@ -16,8 +17,15 @@ public class SkillTreeManager : MonoBehaviour, IPointerClickHandler
     float Alpha = 0f;
     bool isFadedIn = false;
 
+    private GameObject MainCameraObject;
+    private PistolFireMechanicScript PFM;
+
     private Image image;
     private PlayerMovement PM;
+
+    private TextMeshProUGUI PerkPointText;
+
+   
   
     private void Awake()
     {
@@ -29,6 +37,9 @@ public class SkillTreeManager : MonoBehaviour, IPointerClickHandler
     private void Start()
     {
         PM = FindAnyObjectByType<PlayerMovement>();
+        MainCameraObject = GameObject.Find("Main Camera");
+        PFM = MainCameraObject.GetComponent<PistolFireMechanicScript>();
+        PerkPointText = GameObject.Find("PerkNumber").GetComponent<TextMeshProUGUI>();
     }
 
     void Update()
@@ -73,34 +84,83 @@ public class SkillTreeManager : MonoBehaviour, IPointerClickHandler
     public void makeSquareYellow()
     {
 
-        image.color = Color.yellow;
-
-        if (gameObject.CompareTag("Dash")){
-
-            PM.isDashUnlocked = true;
-
-        }
-        else if (gameObject.CompareTag("DoubleJump"))
+   
+        if (PFM.PerkPoints > 0)
         {
+            image.color = Color.yellow;
 
-            PM.EnableDoubleJump();
+            if (gameObject.CompareTag("Dash"))
+            {
 
+                PM.isDashUnlocked = true;
+                PFM.PerkPoints--;
+                PerkPointText.text = PFM.PerkPoints.ToString();
+
+            }
+            else if (gameObject.CompareTag("DoubleJump"))
+            {
+
+                PM.EnableDoubleJump();
+                PFM.PerkPoints--;
+                PerkPointText.text = PFM.PerkPoints.ToString();
+
+            }
+            else if (gameObject.CompareTag("SuperCharge"))
+            {
+
+                PFM.hasSuperRechargeUnlocked = true;
+                PFM.PerkPoints--;
+                PerkPointText.text = PFM.PerkPoints.ToString();
+            }
+            else if (gameObject.CompareTag("TimeSlow"))
+            {
+
+
+
+            }
         }
-
     }
     public void makeSquareNormal()
     {
 
-        image.color = Color.grey;
+      
 
         if (gameObject.CompareTag("Dash"))
         {
-            PM.isDashUnlocked = false;
+            image.color = Color.grey;
+
+            if (PM.isDashUnlocked)
+            {
+
+                PM.isDashUnlocked = false;
+                PFM.PerkPoints++;
+                PerkPointText.text = PFM.PerkPoints.ToString();
+
+
+            }
         }
         else if (gameObject.CompareTag("DoubleJump"))
         {
+            if(PM.maxJumps == 2)
+            {
 
-            PM.DisableDoubleJump();
+                PM.DisableDoubleJump();
+                PFM.PerkPoints++;
+                PerkPointText.text = PFM.PerkPoints.ToString();
+            }
+  
+        }
+        else if (gameObject.CompareTag("SuperCharge"))
+        {
+            if (PFM.hasSuperRechargeUnlocked)
+            {
+
+                PFM.hasSuperRechargeUnlocked = false;
+                PFM.PerkPoints++;
+                PerkPointText.text = PFM.PerkPoints.ToString();
+            }
+
+          
         }
     }
     public void FadeIn()

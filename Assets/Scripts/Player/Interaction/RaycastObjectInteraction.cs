@@ -61,7 +61,7 @@ public class Raycast : MonoBehaviour
 
             }
 
-            if (Keyboard.current.eKey.wasReleasedThisFrame)
+            if (Keyboard.current.fKey.wasReleasedThisFrame)
             {
 
                 if (hitInfo.collider.CompareTag("GroundPistol"))

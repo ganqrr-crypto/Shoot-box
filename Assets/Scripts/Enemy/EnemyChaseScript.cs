@@ -1,11 +1,12 @@
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem;
 
 public class EnemyChase : MonoBehaviour
 {
 
     public NavMeshAgent Agent;
-    public Transform player;
+    private Transform player;
 
     public LayerMask whatIsGround, whatIsPlayer;
 
@@ -38,6 +39,15 @@ public class EnemyChase : MonoBehaviour
     private void Update()
     {
 
+
+        if (Keyboard.current.hKey.wasPressedThisFrame)
+        {
+
+            Agent.isStopped = !Agent.isStopped;
+
+        }
+        
+
         playerInSightRange = Physics.CheckSphere(transform.position, sightRange, whatIsPlayer);
         playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, whatIsPlayer);
 
@@ -61,6 +71,22 @@ public class EnemyChase : MonoBehaviour
     }
 
 
+    public void StopEnemy1Movement()
+    {
+
+        Agent.isStopped = true;
+        Agent.velocity = Vector3.zero;
+
+
+
+    }
+
+    public void ResumeEnemy1Moving()
+    {
+
+        Agent.isStopped = false;
+
+    }
 
 
     private void Patroling()

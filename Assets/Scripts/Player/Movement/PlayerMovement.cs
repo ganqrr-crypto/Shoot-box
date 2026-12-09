@@ -53,12 +53,25 @@ public class PlayerMovement : MonoBehaviour
     private CharacterController characterController;
     public bool canMove = true;
 
+    public bool isTimeSlowActive = false;
+    public bool isTimeSlowUnlocked = true;
+    public float slowScale = 0.3f;
+    public float durationOfTimeSlow = 5f;
+    public float TimeSlowCooldown = 30f;
+    float endTimeTimeslow = 0f;
+    float nextusetimeTimeslow = 0f;
+    float defaultFixDeltaTimeslow;
+
+
+
     void Start()
     {
         characterController = GetComponent<CharacterController>();
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        defaultFixDeltaTimeslow = Time.fixedDeltaTime;
     }
 
     void Update()
@@ -236,11 +249,43 @@ public class PlayerMovement : MonoBehaviour
 
 
 
+        if (isTimeSlowUnlocked && keyboard.eKey.wasPressedThisFrame && isTimeSlowActive == false && Time.unscaledTime >= nextusetimeTimeslow)
+        {
+            StartTimeSlow();
 
+        }
+
+        if(isTimeSlowActive && Time.unscaledTime >= endTimeTimeslow)
+        {
+
+            StopTimeSlow();
+        }
         
 
     }
 
+
+    void StartTimeSlow()
+    {
+
+        isTimeSlowActive = true;
+        endTimeTimeslow = Time.unscaledTime + durationOfTimeSlow;
+
+        Time.timeScale = slowScale;
+        Time.fixedDeltaTime = defaultFixDeltaTimeslow * slowScale;
+
+    }
+
+    void StopTimeSlow()
+    {
+
+        isTimeSlowActive = false;
+        nextusetimeTimeslow = Time.unscaledTime + TimeSlowCooldown;
+
+        Time.timeScale = 1f;
+        Time.fixedDeltaTime = defaultFixDeltaTimeslow;
+
+    }
 
     public void DisableDoubleJump()
     {

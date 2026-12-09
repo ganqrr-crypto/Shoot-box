@@ -9,6 +9,9 @@ TagManager:
   - PistolTest
   - Dash
   - DoubleJump
+  - Enemy
+  - SuperCharge
+  - TimeSlow
   layers:
   - Default
   - TransparentFX
