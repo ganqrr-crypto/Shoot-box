@@ -1309,6 +1309,9 @@ MonoBehaviour:
   dashDuration: 0.15
   dashCooldwon: 1
   isDashUnlocked: 1
+  maxHealth: 100
+  health: 100
+  damageCooldown: 0.2
   maxStamina: 100
   stamina: 100
   dashstaminaCost: 25
@@ -1317,6 +1320,12 @@ MonoBehaviour:
   staminaRegenDelay: 1
   maxJumps: 2
   isDoubleJumpUnlocked: 1
+  canMove: 1
+  isTimeSlowActive: 0
+  isTimeSlowUnlocked: 0
+  slowScale: 0.3
+  durationOfTimeSlow: 5
+  TimeSlowCooldown: 30
 --- !u!143 &923267485
 CharacterController:
   m_ObjectHideFlags: 0
@@ -2268,7 +2277,7 @@ Transform:
   m_GameObject: {fileID: 1844079930}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.08, y: 0.87, z: 0.1}
+  m_LocalPosition: {x: 1.67, y: 5.41, z: -17.34}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
