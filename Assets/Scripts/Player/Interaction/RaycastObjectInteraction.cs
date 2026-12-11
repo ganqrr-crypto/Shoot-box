@@ -25,7 +25,8 @@ public class Raycast : MonoBehaviour
 
     public bool canRotateCrank = true;
     public int crankLevel = 0;
-    public bool hasPulledCrank = false;
+
+    public bool isCrankPulled = false;
 
     private SpawnEnemy SE;
 
@@ -106,12 +107,17 @@ public class Raycast : MonoBehaviour
                         if (crankLevel < 11)
                         {
 
-                            CrankPivot.transform.Rotate(0f, 0f, CrankPivotCurrentZ + crankPivotCurrentZAdditoner * Time.deltaTime);
-                            crankLevel++;
-                            SE.round++;
+                            if (!isCrankPulled)
+                            {
 
-                            Debug.Log(crankLevel);
+                                CrankPivot.transform.Rotate(0f, 0f, CrankPivotCurrentZ + crankPivotCurrentZAdditoner * Time.deltaTime);
+                                crankLevel++;
+                                SE.round++;
 
+                                Debug.Log(crankLevel);
+
+                                isCrankPulled = true;
+                            }
                         }
 
                     }
@@ -125,13 +131,18 @@ public class Raycast : MonoBehaviour
 
                 if (Keyboard.current.fKey.wasPressedThisFrame)
                 {
+
+
                     if (!SE.hasRoundStarted)
                     {
 
 
-                            hasPulledCrank = true;
                             SE.hasRoundStarted = true;
 
+                        
+
+
+                            
                         
 
                     }

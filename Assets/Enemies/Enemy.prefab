@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 9030881474738952558}
   - component: {fileID: 3370199317810906039}
   - component: {fileID: 3782107327642854043}
-  - component: {fileID: 8259531468290132547}
   - component: {fileID: 6611747859303832956}
   m_Layer: 0
   m_Name: Enemy
@@ -116,34 +115,6 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &8259531468290132547
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8472839486630829037}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a00e23291c8e125438233b08380defcf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyChase
-  Agent: {fileID: 6611747859303832956}
-  whatIsGround:
-    serializedVersion: 2
-    m_Bits: 64
-  whatIsPlayer:
-    serializedVersion: 2
-    m_Bits: 128
-  walkpoint: {x: 0, y: 0, z: 0}
-  walkPointRange: 10
-  timeBetweenAttacks: 1.5
-  sightRange: 15
-  attackRange: 3
-  playerInSightRange: 0
-  playerInAttackRange: 0
-  projectile: {fileID: 864745809616476302, guid: 4de979bc8282d754c877972cc468b6c6, type: 3}
-  health: 100
 --- !u!195 &6611747859303832956
 NavMeshAgent:
   m_ObjectHideFlags: 0

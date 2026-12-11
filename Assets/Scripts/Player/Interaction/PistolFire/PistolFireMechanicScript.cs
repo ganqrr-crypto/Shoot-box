@@ -13,6 +13,8 @@ public class PistolFireMechanicScript : MonoBehaviour
     public ScreenShakeScript screenShake;
 
 
+    private Boss boss1Script;
+
     public float fireDelay = 0.4f;
     float nextFireTime = 0f;
 
@@ -54,6 +56,8 @@ public class PistolFireMechanicScript : MonoBehaviour
 
         PerkTextPopUp = GameObject.Find("PerkTextCanvas");
         PerkTextCanvasGroup = PerkTextPopUp.GetComponent<CanvasGroup>();
+
+        boss1Script = FindAnyObjectByType<Boss>();
 
 
     }
@@ -166,6 +170,20 @@ public class PistolFireMechanicScript : MonoBehaviour
                         {
 
                             Destroy(hitInfo.collider.gameObject);
+
+                        }
+
+                        if (hitInfo.collider.CompareTag("Boss1"))
+                        {
+
+                            boss1Script.health -= 25;
+
+                            if(boss1Script.health <= 0f)
+                            {
+
+                                Destroy(hitInfo.collider.gameObject);
+
+                            }
 
                         }
 

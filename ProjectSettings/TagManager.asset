@@ -14,6 +14,7 @@ TagManager:
   - TimeSlow
   - Crank
   - SR
+  - Boss1
   layers:
   - Default
   - TransparentFX

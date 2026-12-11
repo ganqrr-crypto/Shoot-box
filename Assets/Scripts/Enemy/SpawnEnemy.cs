@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,30 +14,19 @@ public class SpawnEnemy : MonoBehaviour
     public int round = 0;
     public bool hasRoundStarted = false;
 
-    bool HasfinishedSpawning0 = false;
-    bool hasfinishedSpawning1 = false;
+    bool hasSpawnedR0;
+    bool hasSpawnedR1;
 
 
     //Completed steps
-    bool isCrank0Completed = false;
-    bool isCrank1Completed = false;
-    bool isCrank2Completed = false;
-    bool isCrank3Completed = false;
+    public bool isCrank0Completed = false;
+    public bool isCrank1Completed = false;
+    public bool isCrank2Completed = false;
+    public bool isCrank3Completed = false;
 
-    //Cooldowns
 
-    //15s cooldown
-    public float cooldown = 15f;
-    float NextUseTime = 0f;
-    bool iscooldown1Complete = false;
-
-    //
-
-    //7s cooldown
-
-    public float Cooldown2 = 6f;
-    float nextUseTimeCD2 = 0f;
-    bool hasSpawned3rd;
+    
+   
 
     void Start()
     {
@@ -57,53 +47,37 @@ public class SpawnEnemy : MonoBehaviour
 
         }
 
-        else if(hasRoundStarted && round == 1 && !hasfinishedSpawning1)
+
+        if (hasRoundStarted && !hasSpawnedR0)
         {
 
-            hasfinishedSpawning1 = true;
+            hasSpawnedR0 = true;
             SpawnEnemies(10);
-            NextUseTime = Time.time + cooldown;
 
         }
-
-
-        else if(hasRoundStarted && round == 1)
+        if(isCrank0Completed && hasRoundStarted && !hasSpawnedR1)
         {
 
-            if(!iscooldown1Complete && Time.time >= NextUseTime)
-            {
-
-
-                iscooldown1Complete = true;
-                SpawnEnemies(5);
-                nextUseTimeCD2 = Time.time + Cooldown2;
-
-            }
-
-
-        }
-        else if(iscooldown1Complete && !hasSpawned3rd)
-        {
-
-            hasSpawned3rd = true;
-            SpawnEnemies(5);
-
-
+            hasSpawnedR1 = true;
+            SpawnEnemies(10);
+            StartCoroutine(Delay1());
         }
 
 
 
-        if (PFM.kills == 10)
+
+
+        if (PFM.kills == 10 && !isCrank0Completed)
         {
 
             hasRoundStarted = false;
             isCrank0Completed = true;
-            rayScript.hasPulledCrank = false;
+            rayScript.isCrankPulled = false;
             
         }
-        else if (PFM.kills == 25)
+        else if (PFM.kills == 20 && !isCrank1Completed)
         {
-
+            rayScript.isCrankPulled = false;
             hasRoundStarted = false;
             isCrank1Completed = true;
 
@@ -113,6 +87,22 @@ public class SpawnEnemy : MonoBehaviour
 
 
     }
+
+    private IEnumerator Delay1() 
+    {
+
+        yield return new WaitForSeconds(10);
+
+        SpawnEnemies(5);
+
+        yield return new WaitForSeconds(5);
+
+        SpawnEnemies(5);
+
+
+    }
+
+    
 
 
 

@@ -40,12 +40,12 @@ public class EnemyChase : MonoBehaviour
     {
 
 
-        if (Keyboard.current.hKey.wasPressedThisFrame)
-        {
-
-            Agent.isStopped = !Agent.isStopped;
-
-        }
+      //  if (Keyboard.current.hKey.wasPressedThisFrame)
+        //{
+        //
+          //  Agent.isStopped = !Agent.isStopped;
+          //
+        //}
         
 
         playerInSightRange = Physics.CheckSphere(transform.position, sightRange, whatIsPlayer);
