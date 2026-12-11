@@ -12,6 +12,8 @@ TagManager:
   - Enemy
   - SuperCharge
   - TimeSlow
+  - Crank
+  - SR
   layers:
   - Default
   - TransparentFX

@@ -29,6 +29,7 @@ public class PlayerMovement : MonoBehaviour
 
     public float maxHealth = 100f;
     public float health = 100f;
+    float timeSinceDamage = 0f;
 
     float nextDamageTime = 0f;
     public float damageCooldown = 0.2f;
@@ -43,6 +44,15 @@ public class PlayerMovement : MonoBehaviour
     public float StaminaRegenerate = 15f;
     public float staminaRegenDelay = 1f;
     private float regendelayleft = 0f;
+
+
+    //parry
+
+    public float parryWindow = 0.3f;
+    public float parryCooldown = 1f;
+    float parryTimer = 0f;
+    float cooldownTimer = 0f;
+    
    
     //Dash cooldown
     float dashtimeleft = 0f;
@@ -272,6 +282,23 @@ public class PlayerMovement : MonoBehaviour
 
             StopTimeSlow();
         }
+
+        if(health < maxHealth)
+        {
+
+            timeSinceDamage += Time.deltaTime;
+
+
+            if(timeSinceDamage >= 2f)
+            {
+
+                health = Mathf.Min(health + 10f, maxHealth);
+                timeSinceDamage = 0f;
+
+
+            }
+
+        }
         
 
     }
@@ -325,6 +352,7 @@ public class PlayerMovement : MonoBehaviour
 
         nextDamageTime = Time.time + damageCooldown;
         health -= amountOfDmg;
+        timeSinceDamage = 0f;
         
         if(health <= 0f)
         {

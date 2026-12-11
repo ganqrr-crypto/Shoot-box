@@ -27,9 +27,22 @@ public class PistolFireMechanicScript : MonoBehaviour
     private float superChargeCooldown = 30f;
 
     public int PerkPoints = 0;
-    private int kills;
+    public int kills;
 
     TextMeshProUGUI PerkText;
+
+    //perk text
+
+
+    private GameObject PerkTextPopUp;
+    private CanvasGroup PerkTextCanvasGroup;
+    public float fadeSpeed = 2f;
+    private float Alpha = 0f;
+
+    private bool isFadedIn = false;
+
+    public float perkTextCooldown = 3f;
+    private float PerkTextNextTime = 0f;
 
 
     void Start()
@@ -39,6 +52,9 @@ public class PistolFireMechanicScript : MonoBehaviour
         PerkText = GameObject.Find("PerkNumber").GetComponent<TextMeshProUGUI>();
         PerkText.text = PerkPoints.ToString();
 
+        PerkTextPopUp = GameObject.Find("PerkTextCanvas");
+        PerkTextCanvasGroup = PerkTextPopUp.GetComponent<CanvasGroup>();
+
 
     }
 
@@ -46,11 +62,11 @@ public class PistolFireMechanicScript : MonoBehaviour
     void Update()
     {
 
-        if(bullets < 8)
+        if (bullets < 8)
         {
 
             BulletsRegenleft -= Time.deltaTime;
-            if(BulletsRegenleft <= 0f)
+            if (BulletsRegenleft <= 0f)
             {
 
                 bullets += 1;
@@ -75,7 +91,7 @@ public class PistolFireMechanicScript : MonoBehaviour
 
         }
 
-        if(isSuperChargeOnCooldown && Time.time >= nextSuperchargeTime)
+        if (isSuperChargeOnCooldown && Time.time >= nextSuperchargeTime)
         {
             isSuperChargeOnCooldown = false;
         }
@@ -86,83 +102,117 @@ public class PistolFireMechanicScript : MonoBehaviour
 
 
 
-                if (Mouse.current.leftButton.wasPressedThisFrame && Time.time >= nextFireTime)
+            if (Mouse.current.leftButton.wasPressedThisFrame && Time.time >= nextFireTime)
+            {
+
+
+
+
+                if (bullets > 0)
                 {
 
+                    BulletsRegenleft = 1.5f;
 
+                    nextFireTime = Time.time + fireDelay;
 
+                    PistolFireAnimationScript.PistolFireAnimation();
+                    PistolFireAnimationScript.PistolSound();
+                    screenShake.Shake(0.05f, 0.1f);
 
-                    if (bullets > 0)
+                    bullets--;
+
+                    if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hitInfo, 1000f))
                     {
 
-                        BulletsRegenleft = 1.5f;
+                        Vector3 position = hitInfo.point + hitInfo.normal * 0.1f;
 
-                        nextFireTime = Time.time + fireDelay;
+                        Quaternion rotation = Quaternion.LookRotation(-hitInfo.normal);
 
-                        PistolFireAnimationScript.PistolFireAnimation();
-                        PistolFireAnimationScript.PistolSound();
-                        screenShake.Shake(0.05f, 0.1f);
+                        rotation = rotation * Quaternion.Euler(0f, 0f, UnityEngine.Random.Range(0f, 360f));
 
-                        bullets--;
+                        GameObject hole = Instantiate(bulletholePrefab, position, rotation);
 
-                        if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hitInfo, 1000f))
+                        Destroy(hole, 10f);
+
+
+                        if (hitInfo.collider.CompareTag("Enemy"))
                         {
 
-                            Vector3 position = hitInfo.point + hitInfo.normal * 0.1f;
+                            Destroy(hitInfo.collider.gameObject);
+                            kills++;
 
-                            Quaternion rotation = Quaternion.LookRotation(-hitInfo.normal);
-
-                            rotation = rotation * Quaternion.Euler(0f, 0f, UnityEngine.Random.Range(0f, 360f));
-
-                            GameObject hole = Instantiate(bulletholePrefab, position, rotation);
-
-                            Destroy(hole, 10f);
-
-
-                            if (hitInfo.collider.CompareTag("Enemy"))
+                            if (kills % 10 == 0)
                             {
 
-                                Destroy(hitInfo.collider.gameObject);
-                                kills++;
-
-                                if(kills % 5 == 0)
-                                {
-
-                                    PerkPoints++;
-                                    PerkText.text = PerkPoints.ToString();
-
-                                }
-
+                                PerkPoints++;
+                                PerkText.text = PerkPoints.ToString();
+                                ShowPerkText();
 
                             }
 
 
-                            if (hitInfo.collider.CompareTag("Cube"))
-                            {
+                        }
 
-                                //Destroy(hitInfo.collider.gameObject);
-                                // Debug.Log("Shot Cube");
 
-                            }
+                        if (hitInfo.collider.CompareTag("Cube"))
+                        {
 
-                            if (hitInfo.collider.CompareTag("PistolTest"))
-                            {
+                            //Destroy(hitInfo.collider.gameObject);
+                            // Debug.Log("Shot Cube");
 
-                                Destroy(hitInfo.collider.gameObject);
+                        }
 
-                            }
+                        if (hitInfo.collider.CompareTag("PistolTest"))
+                        {
+
+                            Destroy(hitInfo.collider.gameObject);
 
                         }
 
                     }
 
-
-
                 }
+
+
+
             }
-            bulletsText.text = bullets.ToString();
+        }
+        bulletsText.text = bullets.ToString();
+
+
+        PerkTextCanvasGroup.alpha = Mathf.MoveTowards(PerkTextCanvasGroup.alpha, Alpha, fadeSpeed * Time.unscaledDeltaTime);
+
+        if(isFadedIn)
+        {
+            if(Time.time >= PerkTextNextTime)
+            {
+
+                HidePerkText();
+
+            }
+            
+        }
+
+
 
         }
+
+
+    void ShowPerkText()
+    {
+
+        Alpha = 1f;
+        isFadedIn = true;
+        PerkTextNextTime = Time.time + perkTextCooldown;
+
+    }
+    void HidePerkText()
+    {
+
+        Alpha = 0f;
+        isFadedIn = false;
+    }
+    
 
 
 

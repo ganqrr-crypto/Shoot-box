@@ -39,6 +39,19 @@ public class DieScript : MonoBehaviour
 
         DSCanvasGroup.alpha = Mathf.MoveTowards(DSCanvasGroup.alpha, alpha, 2f * Time.unscaledDeltaTime);
 
+
+
+        if (DSCanvasGroup.alpha <= 0f) {
+        
+            DSCanvasGroup.blocksRaycasts = false;
+            DSCanvasGroup.interactable = false;
+        }
+        else
+        {
+
+            DSCanvasGroup.blocksRaycasts = true;
+            DSCanvasGroup.interactable = true;
+        }
         
     }
 

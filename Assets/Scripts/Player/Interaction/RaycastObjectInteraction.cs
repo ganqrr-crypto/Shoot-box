@@ -8,10 +8,7 @@ using UnityEngine.UI;
 public class Raycast : MonoBehaviour
 {
    
-    void Start()
-    {
-        
-    }
+
 
     [SerializeField] LayerMask TestLayermask;
     public GameObject InteractText;
@@ -21,6 +18,25 @@ public class Raycast : MonoBehaviour
     public bool isPistolInInventory = false;
 
     public Camera playerCamera;
+
+    public GameObject CrankPivot;
+    public float CrankPivotCurrentZ;
+    public float crankPivotCurrentZAdditoner = 0;
+
+    public bool canRotateCrank = true;
+    public int crankLevel = 0;
+    public bool hasPulledCrank = false;
+
+    private SpawnEnemy SE;
+
+
+
+    void Start()
+    {
+        CrankPivotCurrentZ = CrankPivot.transform.rotation.z;
+
+        SE = FindAnyObjectByType<SpawnEnemy>();
+    }
 
     void Update()
     {
@@ -74,6 +90,51 @@ public class Raycast : MonoBehaviour
                     }
                   
 
+                }
+
+            }
+
+            if (hitInfo.collider.CompareTag("Crank"))
+            {
+
+                if (Keyboard.current.fKey.wasPressedThisFrame)
+                {
+
+
+                    if (canRotateCrank)
+                    {
+                        if (crankLevel < 11)
+                        {
+
+                            CrankPivot.transform.Rotate(0f, 0f, CrankPivotCurrentZ + crankPivotCurrentZAdditoner * Time.deltaTime);
+                            crankLevel++;
+                            SE.round++;
+
+                            Debug.Log(crankLevel);
+
+                        }
+
+                    }
+                }
+
+
+
+            }
+            if (hitInfo.collider.CompareTag("SR"))
+            {
+
+                if (Keyboard.current.fKey.wasPressedThisFrame)
+                {
+                    if (!SE.hasRoundStarted)
+                    {
+
+
+                            hasPulledCrank = true;
+                            SE.hasRoundStarted = true;
+
+                        
+
+                    }
                 }
 
             }
