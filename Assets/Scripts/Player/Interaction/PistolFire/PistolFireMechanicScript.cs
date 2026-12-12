@@ -1,7 +1,8 @@
+using System;
+using TMPro;
+using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using TMPro;
-using System;
 public class PistolFireMechanicScript : MonoBehaviour
 {
 
@@ -36,6 +37,8 @@ public class PistolFireMechanicScript : MonoBehaviour
     //perk text
 
 
+    public Camera MainCamera;
+
     private GameObject PerkTextPopUp;
     private CanvasGroup PerkTextCanvasGroup;
     public float fadeSpeed = 2f;
@@ -45,6 +48,8 @@ public class PistolFireMechanicScript : MonoBehaviour
 
     public float perkTextCooldown = 3f;
     private float PerkTextNextTime = 0f;
+
+
 
 
     void Start()
@@ -65,6 +70,8 @@ public class PistolFireMechanicScript : MonoBehaviour
 
     void Update()
     {
+
+
 
         if (bullets < 8)
         {
@@ -110,7 +117,7 @@ public class PistolFireMechanicScript : MonoBehaviour
             {
 
 
-
+               
 
                 if (bullets > 0)
                 {
@@ -125,8 +132,12 @@ public class PistolFireMechanicScript : MonoBehaviour
 
                     bullets--;
 
-                    if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hitInfo, 1000f))
+                    int mask = ~LayerMask.GetMask("Player");
+
+                    if (Physics.Raycast(MainCamera.transform.position, MainCamera.transform.forward, out RaycastHit hitInfo, 100f, mask, QueryTriggerInteraction.Ignore))
                     {
+
+                     
 
                         Vector3 position = hitInfo.point + hitInfo.normal * 0.1f;
 
@@ -153,7 +164,7 @@ public class PistolFireMechanicScript : MonoBehaviour
                                 ShowPerkText();
 
                             }
-
+                           
 
                         }
 

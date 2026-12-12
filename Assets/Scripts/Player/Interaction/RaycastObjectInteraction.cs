@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public class Raycast : MonoBehaviour
 {
-   
+
 
 
     [SerializeField] LayerMask TestLayermask;
@@ -26,21 +26,36 @@ public class Raycast : MonoBehaviour
     public bool canRotateCrank = true;
     public int crankLevel = 0;
 
-    public bool isCrankPulled = false;
+    public bool isCrankPulled = true;
 
     private SpawnEnemy SE;
 
+    private PistolFireMechanicScript PFM;
 
+
+
+    public int[] killstofinishround = { 10, 30, 50, 80 };
+
+    private bool crankReady = true;
+    public bool roundactive = false;
+    public float crankrotangle = 30f;
 
     void Start()
     {
         CrankPivotCurrentZ = CrankPivot.transform.rotation.z;
 
         SE = FindAnyObjectByType<SpawnEnemy>();
+
+        PFM = FindAnyObjectByType<PistolFireMechanicScript>();
     }
 
     void Update()
     {
+
+        checkroundend();
+
+
+
 
         bool lookingAtCube = false;
 
@@ -53,7 +68,7 @@ public class Raycast : MonoBehaviour
                     button.onClick.Invoke();
                 }
             }
-    
+
 
         if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hitInfo, 20f))
         {
@@ -83,13 +98,13 @@ public class Raycast : MonoBehaviour
 
                 if (hitInfo.collider.CompareTag("GroundPistol"))
                 {
-                    if(GPFG != null)
+                    if (GPFG != null)
                     {
 
                         GPFG.GetPistol();
 
                     }
-                  
+
 
                 }
 
@@ -107,17 +122,13 @@ public class Raycast : MonoBehaviour
                         if (crankLevel < 11)
                         {
 
-                            if (!isCrankPulled)
+                            if (crankReady)
                             {
 
-                                CrankPivot.transform.Rotate(0f, 0f, CrankPivotCurrentZ + crankPivotCurrentZAdditoner * Time.deltaTime);
-                                crankLevel++;
-                                SE.round++;
+                                pullcrank();
 
-                                Debug.Log(crankLevel);
-
-                                isCrankPulled = true;
                             }
+
                         }
 
                     }
@@ -137,20 +148,18 @@ public class Raycast : MonoBehaviour
                     {
 
 
-                            SE.hasRoundStarted = true;
-
-                        
 
 
-                            
-                        
+
+
+
 
                     }
                 }
 
             }
 
-            
+
             //Debug.Log("Hit Somehting");
             //Debug.DrawRay(transform.position, transform.forward * hitInfo.distance, Color.red);
 
@@ -164,5 +173,40 @@ public class Raycast : MonoBehaviour
         {
             InteractText.SetActive(lookingAtCube);
         }
+    }
+
+
+    void checkroundend()
+    {
+
+        if (!roundactive)
+        {
+            return;
+        }
+
+        int index = SE.round - 1; 
+        if(index < killstofinishround.Length && PFM.kills >= killstofinishround[index])
+        {
+
+            roundactive = false;
+            crankReady = true;
+            SE.hasRoundStarted = false;
+
+        }
+
+
+    }
+
+    void pullcrank()
+    {
+
+        crankReady = false;
+        roundactive = true;
+        crankLevel++;
+        SE.round++;
+        SE.hasRoundStarted = true;
+        CrankPivot.transform.Rotate(0f, 0f, crankrotangle);
+
+
     }
 }

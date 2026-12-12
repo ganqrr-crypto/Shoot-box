@@ -17,6 +17,7 @@ public class Boss : MonoBehaviour
 
     public PlayerMovement playerM;
 
+    private SpawnEnemy spawnEnemy;
 
     
 
@@ -28,6 +29,8 @@ public class Boss : MonoBehaviour
     NavMeshAgent agent;
     Transform player;
     Image healthFill;
+
+    public bool hasBossDied;
 
 
     private void Start()
@@ -41,7 +44,7 @@ public class Boss : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         player = FindAnyObjectByType<PlayerMovement>().transform;
         playerM = FindAnyObjectByType<PlayerMovement>();
-
+        spawnEnemy = FindAnyObjectByType<SpawnEnemy>();
 
         GameObject bar = GameObject.Find("BossHealth");
 
@@ -55,8 +58,15 @@ public class Boss : MonoBehaviour
         
 
     }
+
+
+    bool HasSpawnedstage1Enemies = false;
+    bool hasSpawnedStage2Eneimes = false;
+
     void Update()
     {
+
+        
 
         if (isDead)
         {
@@ -94,6 +104,52 @@ public class Boss : MonoBehaviour
         {
 
             healthFill.fillAmount = health / maxHealth;
+
+        }
+
+        if(health < 200)
+        {
+
+            phase = 2;
+
+        }
+
+        if (!HasSpawnedstage1Enemies)
+        {
+            
+
+            if (health < 400)
+            {
+
+                HasSpawnedstage1Enemies = true;
+                spawnEnemy.SpawnEnemy1Boss(10);
+
+            }
+
+            
+
+        }
+
+        if (!hasSpawnedStage2Eneimes)
+        {
+
+            if(health < 175)
+            {
+
+                hasSpawnedStage2Eneimes = true;
+                spawnEnemy.SpawnEnemy1Boss(17);
+
+
+            }
+
+        }
+
+
+
+        if(health <= 0)
+        {
+
+            hasBossDied = true;
 
         }
     }
@@ -144,7 +200,7 @@ public class Boss : MonoBehaviour
         if (phase == 1)
         {
 
-            Vector3 spawnPos = transform.position + Vector3.up + transform.forward * 1.5f;
+            Vector3 spawnPos = transform.position + Vector3.up + transform.forward * 5.5f;
             GameObject shot = Instantiate(Projectile, spawnPos, transform.rotation);
 
             Rigidbody rb = shot.GetComponent<Rigidbody>();
@@ -157,9 +213,16 @@ public class Boss : MonoBehaviour
             attackRange = 2f;
             Destroy(gameObject.GetComponent<BoxCollider>());
 
-            playerM.takeDamage(25);
-            agent.speed = 100f; 
-            agent.acceleration = 100f;
+            float Distance = Vector3.Distance(transform.position, player.position);
+            if (Distance <= attackRange)
+            {
+                playerM.takeDamage(25);
+            }
+
+
+            agent.speed = 50f; 
+            agent.acceleration = 50f;
+            
             
 
 

@@ -6,16 +6,20 @@ public class SpawnEnemy : MonoBehaviour
 {
 
     public GameObject Enemy;
+    public GameObject Boss1Enemy;
+
+    public GameObject Boss1;
     private PistolFireMechanicScript PFM;
 
     private Raycast rayScript;
     public Transform[] spawnPoints;
 
-    public int round = 0;
+    public int round = -1;
     public bool hasRoundStarted = false;
 
     bool hasSpawnedR0;
     bool hasSpawnedR1;
+    bool hasSpawnedR2;
 
 
     //Completed steps
@@ -46,42 +50,37 @@ public class SpawnEnemy : MonoBehaviour
 
 
         }
+        
 
-
-        if (hasRoundStarted && !hasSpawnedR0)
+        if (round == 0 && !hasSpawnedR0)
         {
 
-            hasSpawnedR0 = true;
-            SpawnEnemies(10);
+                hasSpawnedR0 = true;
+                SpawnEnemies(10);
+           
 
         }
-        if(isCrank0Completed && hasRoundStarted && !hasSpawnedR1)
+        if(round == 1 && !hasSpawnedR1)
         {
 
-            hasSpawnedR1 = true;
-            SpawnEnemies(10);
-            StartCoroutine(Delay1());
+                hasSpawnedR1 = true;
+                SpawnEnemies(10);
+                StartCoroutine(Delay1());
+           
         }
-
-
-
-
-
-        if (PFM.kills == 10 && !isCrank0Completed)
+        if(round == 2 && !hasSpawnedR2)
         {
 
-            hasRoundStarted = false;
-            isCrank0Completed = true;
-            rayScript.isCrankPulled = false;
-            
-        }
-        else if (PFM.kills == 20 && !isCrank1Completed)
-        {
-            rayScript.isCrankPulled = false;
-            hasRoundStarted = false;
-            isCrank1Completed = true;
+            hasSpawnedR2 = true;
+            SpawnEnemies(20);
 
         }
+
+
+
+
+
+        
 
 
 
@@ -102,8 +101,28 @@ public class SpawnEnemy : MonoBehaviour
 
     }
 
-    
 
+    public void SpawnEnemy1Boss(int howMany)
+    {
+
+        for (int i = 0; i < howMany; i++)
+        {
+
+            int index = Random.Range(0, spawnPoints.Length);
+            Instantiate(Boss1Enemy, spawnPoints[index].position, spawnPoints[index].rotation);
+
+        }
+
+    }
+
+    
+    void SpawnBoss1() {
+
+
+        int index = Random.Range(0, spawnPoints.Length);
+        Instantiate(Boss1, spawnPoints[index].position, spawnPoints[index].rotation);
+
+    }
 
 
     void SpawnEnemies(int howMany) {
