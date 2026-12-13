@@ -11,10 +11,12 @@ public class SpawnEnemy : MonoBehaviour
     public GameObject Boss1;
     private PistolFireMechanicScript PFM;
 
+    public int[] enemiesPerRound = { 10, 10, 20, 30, 30, 40, 40, 50, 60, 70, 80 };
     private Raycast rayScript;
     public Transform[] spawnPoints;
+    private int lastSpawnedRound = -1;
 
-    public int round = -1;
+    public int round = 0;
     public bool hasRoundStarted = false;
 
     bool hasSpawnedR0;
@@ -52,35 +54,16 @@ public class SpawnEnemy : MonoBehaviour
         }
         
 
-        if (round == 0 && !hasSpawnedR0)
+        if(hasRoundStarted && round > lastSpawnedRound)
         {
 
-                hasSpawnedR0 = true;
-                SpawnEnemies(10);
-           
-
-        }
-        if(round == 1 && !hasSpawnedR1)
-        {
-
-                hasSpawnedR1 = true;
-                SpawnEnemies(10);
-                StartCoroutine(Delay1());
-           
-        }
-        if(round == 2 && !hasSpawnedR2)
-        {
-
-            hasSpawnedR2 = true;
-            SpawnEnemies(20);
+            lastSpawnedRound = round;
+            StartRound(round);
 
         }
 
 
 
-
-
-        
 
 
 
@@ -135,6 +118,34 @@ public class SpawnEnemy : MonoBehaviour
         }
 
     }
+
+
+
+
+    void StartRound(int r)
+    {
+        if (r < enemiesPerRound.Length)
+        {
+            SpawnEnemies(enemiesPerRound[r]);
+        }
+
+
+        switch (r)
+        {
+            case 1:
+                StartCoroutine(Delay1());
+                break;
+
+            case 4:
+                SpawnEnemy1Boss(5);
+                break;
+
+            case 10:
+                SpawnBoss1();
+                break;
+        }
+    }
+
 
 
 }

@@ -34,7 +34,7 @@ public class Raycast : MonoBehaviour
 
 
 
-    public int[] killstofinishround = { 10, 30, 50, 80 };
+    public int[] killstofinishround = { 10, 30, 50, 80, 110, 145, 190, 240, 300, 370, 450 };
 
     private bool crankReady = true;
     public bool roundactive = false;
@@ -69,8 +69,8 @@ public class Raycast : MonoBehaviour
                 }
             }
 
-
-        if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hitInfo, 20f))
+        int mask = ~LayerMask.GetMask("Player");
+        if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hitInfo, 20f, mask, QueryTriggerInteraction.Ignore)) 
         {
 
             if (hitInfo.collider.CompareTag("Cube"))
@@ -206,6 +206,8 @@ public class Raycast : MonoBehaviour
         SE.round++;
         SE.hasRoundStarted = true;
         CrankPivot.transform.Rotate(0f, 0f, crankrotangle);
+
+        PFM.UpgradeForNewRound();
 
 
     }

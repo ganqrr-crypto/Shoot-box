@@ -1,6 +1,6 @@
 using System;
 using TMPro;
-using UnityEditor.PackageManager;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class PistolFireMechanicScript : MonoBehaviour
@@ -21,9 +21,13 @@ public class PistolFireMechanicScript : MonoBehaviour
 
     public GameObject bulletholePrefab;
     public int bullets = 8;
+    public int maxbullets = 8;
     float bulletRegenTime = 2f;
+    float minbulletregTime = 0.5f;
+    public float regenTimeReduction = 0.15f;
     float BulletsRegenleft = 0f;
-
+    public float minfiredelay = 0.1f;
+    public float firedelayRed = 0.03f;
     public bool hasSuperRechargeUnlocked = false;
     [SerializeField] private bool isSuperChargeOnCooldown = false;
     private float nextSuperchargeTime = 0f;
@@ -49,7 +53,8 @@ public class PistolFireMechanicScript : MonoBehaviour
     public float perkTextCooldown = 3f;
     private float PerkTextNextTime = 0f;
 
-
+    public float minSuperChargeCD = 8f;
+    public float SuperChargeCooldownRed = 2f;
 
 
     void Start()
@@ -68,10 +73,13 @@ public class PistolFireMechanicScript : MonoBehaviour
     }
 
 
+
+
+
     void Update()
     {
 
-
+      
 
         if (bullets < 8)
         {
@@ -92,7 +100,7 @@ public class PistolFireMechanicScript : MonoBehaviour
             {
                 if (!isSuperChargeOnCooldown)
                 {
-                    bullets = 8;
+                    bullets = maxbullets;
                     nextSuperchargeTime = Time.time + superChargeCooldown;
                     isSuperChargeOnCooldown = true;
                 }
@@ -122,7 +130,7 @@ public class PistolFireMechanicScript : MonoBehaviour
                 if (bullets > 0)
                 {
 
-                    BulletsRegenleft = 1.5f;
+                   
 
                     nextFireTime = Time.time + fireDelay;
 
@@ -227,6 +235,16 @@ public class PistolFireMechanicScript : MonoBehaviour
         }
 
 
+    public void UpgradeForNewRound()
+    {
+
+        maxbullets+=3;
+        bullets+=2;
+        fireDelay = MathF.Max(minfiredelay, fireDelay - firedelayRed);
+        bulletRegenTime = Mathf.Max(minbulletregTime, bulletRegenTime - regenTimeReduction);
+        superChargeCooldown = Mathf.Max(minSuperChargeCD, superChargeCooldown - SuperChargeCooldownRed);
+
+    }
     void ShowPerkText()
     {
 
